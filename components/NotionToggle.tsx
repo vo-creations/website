@@ -84,7 +84,7 @@ export default function NotionToggle({
           The summary is named with aria-labelledby. Clicks on the title pass
           through to the summary. */}
       <div className="sec-head">
-        {mark ? <p className="sec-mark">{`// ${mark}`}</p> : null}
+        {mark ? <p className="sec-mark">{mark}</p> : null}
         <h2 id={titleId} className="notion-title">
           {title}
         </h2>

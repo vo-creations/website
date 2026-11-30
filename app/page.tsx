@@ -84,18 +84,15 @@ const heroStats = [
 
 // Existing public figures only. See docs/DECISIONS.md (topic: mission-accents-2026-11).
 const tickerItems = [
-  "1B+ organic views",
-  "fomo: 3M+ users at under $4 CPM",
   "10M+ installs and signups",
-  "1000+ in-house creators",
-  "We guarantee your target CPM",
+  "1000+ trained creators",
   "Optimized for installs and lower CAC",
   "Posting in 10–14 days",
 ];
 const tickerText = tickerItems.join(". ") + ".";
 
 function SectionMark({ index }: { index: string }) {
-  return <p className="sec-mark">{`// ${index}`}</p>;
+  return <p className="sec-mark">{index}</p>;
 }
 
 function ProofTicker() {
@@ -535,17 +532,13 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <ProofTicker />
             <HeroStats />
           </div>
         </section>
 
         <section className="story-band" id="results" aria-labelledby="results-title">
           <div className="ed-wrap">
-            <div className="sec-head">
-              <SectionMark index="01" />
-              <h2 id="results-title">Results.</h2>
-            </div>
+            <h2 id="results-title">01  Results.</h2>
             <div className="story-rows">
               {storyRows.map((row, index) => (
                 <article className={index % 2 === 1 ? "story-row is-flip" : "story-row"} key={row.href}>
@@ -971,6 +964,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <ProofTicker />
 
         <section className="closer" id="closer">
           <div className="ed-wrap relative">

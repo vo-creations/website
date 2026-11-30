@@ -5,7 +5,6 @@ import { useEffect } from "react";
 // DECISION 2026-11: the cursor is DOM + rAF, not React state. Native cursor stays.
 // See docs/DECISIONS.md (topic: mission-accents-2026-11).
 const HOVER = "a, button, .hero-slide, .story-clip, .wk";
-const VIDEO = ".hero-slide, .story-clip, .wk";
 
 export default function Cursor() {
   useEffect(() => {
@@ -22,12 +21,8 @@ export default function Cursor() {
     ring.className = "vo-cursor-ring";
     const shape = document.createElement("div");
     shape.className = "vo-cursor-ring-shape";
-    const play = document.createElement("span");
-    play.className = "vo-cursor-play";
-    play.textContent = "PLAY";
-    shape.appendChild(play);
     ring.appendChild(shape);
-    root.append(dot, ring);
+    root.append(ring, dot);
     document.body.appendChild(root);
 
     let x = 0;
@@ -36,7 +31,6 @@ export default function Cursor() {
     let ry = 0;
     let on = false;
     let grow = false;
-    let showPlay = false;
     let raf = 0;
 
     const paint = () => {
@@ -54,12 +48,9 @@ export default function Cursor() {
     const setFlags = (target: EventTarget | null) => {
       const el = target instanceof Element ? target : null;
       const nextGrow = !!el?.closest(HOVER);
-      const nextPlay = !!el?.closest(VIDEO);
-      if (nextGrow === grow && nextPlay === showPlay) return;
+      if (nextGrow === grow) return;
       grow = nextGrow;
-      showPlay = nextPlay;
       root.dataset.grow = grow ? "1" : "0";
-      root.dataset.play = showPlay ? "1" : "0";
     };
 
     const onMove = (event: PointerEvent) => {
