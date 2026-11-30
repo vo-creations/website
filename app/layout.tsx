@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Instrument_Serif, Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import VeilBackground from "@/components/VeilBackground";
+import Cursor from "@/components/Cursor";
 import IntroOverlay from "@/components/IntroOverlay";
 import { CONTACT_EMAILS } from "@/lib/site";
 import "./globals.css";
@@ -243,6 +244,7 @@ export default function RootLayout({
           <div className="film-grain absolute inset-0" />
         </div>
         {children}
+        <Cursor />
         <Analytics />
       </body>
     </html>

@@ -985,6 +985,70 @@ html.js-motion .budget-wipe.is-in {
   text-transform: uppercase;
   white-space: nowrap;
 }
+.vo-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 110;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.vo-cursor[data-on="1"] {
+  opacity: 1;
+}
+.vo-cursor-dot,
+.vo-cursor-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+.vo-cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 999px;
+  background: #eef0f4;
+  box-shadow: 0 0 0 1px rgba(11, 13, 18, 0.45);
+}
+.vo-cursor-ring-shape {
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  border: 1px solid #c4c8cf;
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px rgba(11, 13, 18, 0.35);
+  transform: scale(1);
+  transition: transform 0.35s ease, border-color 0.35s ease;
+}
+.vo-cursor[data-grow="1"] .vo-cursor-ring-shape {
+  transform: scale(1.75);
+  border-color: rgba(196, 200, 207, 0.45);
+}
+.vo-cursor-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: #c4c8cf;
+  text-shadow: 0 1px 1px rgba(11, 13, 18, 0.85);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.vo-cursor[data-play="1"] .vo-cursor-play {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vo-cursor {
+    display: none !important;
+  }
+}
 .proof-ticker-gem {
   color: rgba(196, 200, 207, 0.62);
   font-size: 7px;
