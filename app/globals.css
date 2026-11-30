@@ -496,6 +496,7 @@ html.js-motion .budget-wipe.is-in {
   .animate-scroll,
   .animate-scroll-slow,
   .animate-scroll-logos,
+  .proof-ticker-track,
   .silk-sheet,
   .silk-sheen,
   .hero-mark-face,
@@ -756,6 +757,7 @@ html.js-motion .budget-wipe.is-in {
       "copy stage"
       "hb stage"
       "proof proof"
+      "ticker ticker"
       "stats stats";
     column-gap: 48px;
     row-gap: 8px;
@@ -768,6 +770,7 @@ html.js-motion .budget-wipe.is-in {
   .editorial .hero-frame .hero-visual { grid-area: stage; overflow: hidden; }
   .editorial .hero-frame .hb { grid-area: hb; }
   .editorial .hero-frame .hst { grid-area: stats; }
+  .editorial .hero-frame .proof-ticker { grid-area: ticker; }
   .editorial .hero-visual .hero-carousel {
     --card: 188px;
     --spread: 0.42;
@@ -915,11 +918,68 @@ html.js-motion .budget-wipe.is-in {
   padding-top: 24px;
 }
 .editorial .sn {
+  display: inline-block;
   font-family: var(--font-inter-tight), "Inter Tight", sans-serif;
   font-weight: 700;
   font-size: clamp(40px, 4.2vw, 64px);
+  font-variant-numeric: tabular-nums;
   line-height: 0.95;
   letter-spacing: -0.045em;
+}
+.sec-mark {
+  margin: 0 0 10px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: #c4c8cf;
+}
+.proof-ticker {
+  width: 100%;
+  margin-top: 8px;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  background: #0b0d12;
+  color: #c4c8cf;
+}
+.proof-ticker-viewport {
+  overflow: hidden;
+}
+.proof-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: proofTicker 90s linear infinite;
+}
+.proof-ticker:hover .proof-ticker-track {
+  animation-play-state: paused;
+}
+.proof-ticker-set {
+  display: flex;
+  align-items: center;
+  padding: 9px 0;
+}
+.proof-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding-right: 14px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.proof-ticker-gem {
+  color: #c4c8cf;
+  font-size: 8px;
+}
+@keyframes proofTicker {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
 }
 .editorial .sl {
   margin-top: 10px;
@@ -1126,7 +1186,8 @@ html.js-motion .hero-rise.delay-2 > span {
   .editorial .hcta { order: 3; margin-top: 16px; }
   .editorial .hero-visual { order: 4; margin-top: 18px; }
   .editorial .hero-proof { order: 5; }
-  .editorial .hst { order: 6; }
+  .editorial .proof-ticker { order: 6; }
+  .editorial .hst { order: 7; }
 }
 @media (max-width: 767px) {
   .editorial .hmeta-aside {

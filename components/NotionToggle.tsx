@@ -67,12 +67,16 @@ export default function NotionToggle({
   summary,
   children,
   bare = false,
+  mark,
+  markLabel,
 }: {
   id: string;
   title: string;
   summary: string;
   children: ReactNode;
   bare?: boolean;
+  mark?: string;
+  markLabel?: string;
 }) {
   const titleId = `${id}-title`;
   const lineId = `${id}-line`;
@@ -81,6 +85,7 @@ export default function NotionToggle({
       {/* The h2 stays outside the summary so it remains in the heading outline.
           The summary is named with aria-labelledby. Clicks on the title pass
           through to the summary. */}
+      {mark && markLabel ? <p className="sec-mark">{`// ${mark}  ${markLabel}`}</p> : null}
       <h2 id={titleId} className="notion-title">
         {title}
       </h2>
