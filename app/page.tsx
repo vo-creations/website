@@ -63,7 +63,7 @@ function StatCounter({
   trigger: boolean;
   format: (n: number) => string;
 }) {
-  const value = useCountUp(target, trigger, 800, { ssrFinal: true });
+  const value = useCountUp(target, trigger, 1200, { ssrFinal: true });
   return <>{format(value)}</>;
 }
 
@@ -74,13 +74,51 @@ function StatCounter({
 const heroClips = creatorClips;
 
 const heroStats = [
-  { target: 1000, format: (n: number) => (n >= 1000 ? "1B+" : `${n}M+`), label: "views generated" },
+  { target: 1000, width: "6.6ch", format: (n: number) => (n >= 1000 ? "1B+" : `${n}M+`), label: "views generated" },
   // DECISION 2026-11: Daniel set this to 10M+. See docs/DECISIONS.md
   // (topic: installs-signups-10m-2026-11).
-  { target: 10, format: (n: number) => `${n}M+`, label: "installs and signups" },
-  { target: 1000, format: (n: number) => `${n}+`, label: "trained creators" },
-  { target: 14, format: (n: number) => (n >= 14 ? "10–14" : `${n}`), label: "days to post" },
+  { target: 10, width: "4.4ch", format: (n: number) => `${n}M+`, label: "installs and signups" },
+  { target: 1000, width: "5.4ch", format: (n: number) => `${n}+`, label: "trained creators" },
+  { target: 14, width: "5ch", format: (n: number) => (n >= 14 ? "10–14" : `${n}`), label: "days to post" },
 ];
+
+// Existing public figures only. See docs/DECISIONS.md (topic: mission-accents-2026-11).
+const tickerItems = [
+  "10M+ installs and signups",
+  "1000+ trained creators",
+  "Optimized for installs and lower CAC",
+  "Posting in 10–14 days",
+];
+const tickerText = tickerItems.join(". ") + ".";
+
+function SectionMark({ index }: { index: string }) {
+  return <p className="sec-mark">{index}</p>;
+}
+
+function ProofTicker() {
+  const gems = ["◆", "◇"];
+  const set = (hidden: boolean) => (
+    <span className="proof-ticker-set" aria-hidden={hidden || undefined}>
+      {tickerItems.map((item, i) => (
+        <span className="proof-ticker-item" key={`${hidden ? "b" : "a"}-${item}`}>
+          <span className="proof-ticker-gem" aria-hidden="true">{gems[i % 2]}</span>
+          {item}
+        </span>
+      ))}
+    </span>
+  );
+  return (
+    <div className="proof-ticker">
+      <p className="sr-only">{tickerText}</p>
+      <div className="proof-ticker-viewport" aria-hidden="true">
+        <div className="proof-ticker-track">
+          {set(false)}
+          {set(true)}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 // DECISION 2026-11: nine more marks joined this row.
 // Sources in docs/DECISIONS.md (topic: trusted-by-logos-2026-11).
@@ -432,7 +470,7 @@ function HeroStats() {
     <div className="hst" ref={statsRef}>
       {heroStats.map((stat) => (
         <div key={stat.label} className="st">
-          <div className="sn">
+          <div className="sn" style={{ minWidth: stat.width }}>
             <StatCounter target={stat.target} trigger={statsInView} format={stat.format} />
           </div>
           <div className="sl">{stat.label}</div>
@@ -500,7 +538,7 @@ export default function Home() {
 
         <section className="story-band" id="results" aria-labelledby="results-title">
           <div className="ed-wrap">
-            <h2 id="results-title">Results.</h2>
+            <h2 id="results-title">01  Results.</h2>
             <div className="story-rows">
               {storyRows.map((row, index) => (
                 <article className={index % 2 === 1 ? "story-row is-flip" : "story-row"} key={row.href}>
@@ -593,7 +631,10 @@ export default function Home() {
             (topic: homepage-rebalance-2026-11). */}
         <section className="quality-strip" id="quality" aria-labelledby="quality-title">
           <div className="ed-wrap">
-            <h2 id="quality-title" className="display">Approvals and ownership.</h2>
+            <div className="sec-head">
+              <SectionMark index="03" />
+              <h2 id="quality-title" className="display">Approvals and ownership.</h2>
+            </div>
             <div className="quality-cols">
               <p>The founders approve every script and video before it posts.</p>
               <p>You own every video.</p>
@@ -606,11 +647,14 @@ export default function Home() {
           <div className="ed-wrap">
             <div className="report-split">
               <div>
+                <div className="sec-head">
+                <SectionMark index="04" />
                 <h2 id="reporting-title" className="display">
                   Daily reports
                   <br />
                   in your Slack.
                 </h2>
+                </div>
                 <ul className="report-rows">
                   {[
                     ["Spend vs budget", "Daily"],
@@ -638,6 +682,7 @@ export default function Home() {
         <div className="notion-stack">
           <NotionToggle
             id="process"
+            mark="05"
             title="How it works."
             summary="Scripts, training, organic posts, daily Slack."
           >
@@ -671,6 +716,7 @@ export default function Home() {
               Never name a dashboard vendor. */}
           <NotionToggle
             id="dashboard"
+            mark="06"
             title="An internal dashboard."
             summary="Every creator, video, and view, tracked live."
           >
@@ -680,6 +726,7 @@ export default function Home() {
           </NotionToggle>
           <NotionToggle
             id="faq"
+            mark="07"
             title="Frequently asked questions."
             summary="Investment, timing, reporting, ownership."
           >
@@ -699,7 +746,10 @@ export default function Home() {
 
         <section className="band" id="testimonials">
           <div className="ed-wrap">
-            <h2 className="display">In their words</h2>
+            <div className="sec-head">
+              <SectionMark index="08" />
+              <h2 className="display">In their words</h2>
+            </div>
             <div className="tqs">
               {quotes.map((item) => (
                 <div className="tq" key={item.by + item.quote.slice(0, 12)}>
@@ -726,7 +776,10 @@ export default function Home() {
         <section className="band border-t border-white/10" id="pricing">
           <div className="ed-wrap">
             <div className="sh">
+              <div className="sec-head">
+              <SectionMark index="09" />
               <h2 className="display">What $50K+/month buys</h2>
+              </div>
               <p className="lede mt-4">First posts go live in 10–14 days.</p>
             </div>
             <div className="pc">
@@ -774,7 +827,10 @@ export default function Home() {
         <section className="band tight-top" id="fit">
           <div className="ed-wrap">
             <div className="sh">
+              <div className="sec-head">
+              <SectionMark index="10" />
               <h2 className="display">Good fit, and not a fit.</h2>
+              </div>
             </div>
             {/* DECISION 2026-11: bullets restored from the pre-C homepage.
                 See docs/DECISIONS.md (topic: c-hero-blog-fit-2026-11). */}
@@ -802,7 +858,10 @@ export default function Home() {
         <section className="band tight-top" id="team">
           <div className="ed-wrap">
             <div className="sh">
+              <div className="sec-head">
+              <SectionMark index="11" />
               <h2 className="display">The team behind 1B+ views.</h2>
+              </div>
             </div>
             <div className="tms" role="region" aria-label="Team" tabIndex={0}>
               {team.map((member) => (
@@ -822,7 +881,10 @@ export default function Home() {
         <section className="band tight-top" id="journal">
           <div className="ed-wrap">
             <div className="sh">
+              <div className="sec-head">
+              <SectionMark index="12" />
               <h2 className="display">UGC insights.</h2>
+              </div>
             </div>
             <div className="journal-scroller" role="region" aria-label="UGC insights" tabIndex={0}>
             <div className="feat">
@@ -868,7 +930,10 @@ export default function Home() {
         <section className="band" id="creators" aria-label="For brands and creators">
           <div className="ed-wrap">
             <div className="sh">
+              <div className="sec-head">
+              <SectionMark index="13" />
               <p className="lab">Two paths</p>
+              </div>
             </div>
             <div className="paths">
               <article>
@@ -899,6 +964,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <ProofTicker />
 
         <section className="closer" id="closer">
           <div className="ed-wrap relative">
