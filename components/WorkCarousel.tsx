@@ -319,8 +319,10 @@ export default function WorkCarousel() {
       <div className="ed-wrap">
         <div className="flex flex-col xl:flex-row xl:items-end xl:justify-between">
           <div>
-            <p className="sec-mark">{"// 02  CREATOR WORK"}</p>
-            <h2 className="display">Creator work.</h2>
+            <div className="sec-head">
+              <p className="sec-mark">{"// 02"}</p>
+              <h2 className="display">Creator work.</h2>
+            </div>
             <p className="lede mt-6">Real UGC across TikTok, Instagram, YouTube, Facebook, and Snapchat.</p>
           </div>
           <div className="ctr">

@@ -85,18 +85,17 @@ const heroStats = [
 // Existing public figures only. See docs/DECISIONS.md (topic: mission-accents-2026-11).
 const tickerItems = [
   "1B+ organic views",
-  "AI creative platform 130M+ views under $3 CPM",
-  "Fitness social app 174M+ views $0.82 avg CPM",
-  "AI video generation app 72M+ views ~$0.96 CPM",
-  "fomo 3M+ users at under $4 CPM",
+  "fomo: 3M+ users at under $4 CPM",
   "10M+ installs and signups",
   "1000+ in-house creators",
   "We guarantee your target CPM",
+  "Optimized for installs and lower CAC",
+  "Posting in 10–14 days",
 ];
 const tickerText = tickerItems.join(". ") + ".";
 
-function SectionMark({ index, label }: { index: string; label: string }) {
-  return <p className="sec-mark">{`// ${index}  ${label}`}</p>;
+function SectionMark({ index }: { index: string }) {
+  return <p className="sec-mark">{`// ${index}`}</p>;
 }
 
 function ProofTicker() {
@@ -543,8 +542,10 @@ export default function Home() {
 
         <section className="story-band" id="results" aria-labelledby="results-title">
           <div className="ed-wrap">
-            <SectionMark index="01" label="RESULTS" />
-            <h2 id="results-title">Results.</h2>
+            <div className="sec-head">
+              <SectionMark index="01" />
+              <h2 id="results-title">Results.</h2>
+            </div>
             <div className="story-rows">
               {storyRows.map((row, index) => (
                 <article className={index % 2 === 1 ? "story-row is-flip" : "story-row"} key={row.href}>
@@ -637,8 +638,10 @@ export default function Home() {
             (topic: homepage-rebalance-2026-11). */}
         <section className="quality-strip" id="quality" aria-labelledby="quality-title">
           <div className="ed-wrap">
-            <SectionMark index="03" label="APPROVALS" />
-            <h2 id="quality-title" className="display">Approvals and ownership.</h2>
+            <div className="sec-head">
+              <SectionMark index="03" />
+              <h2 id="quality-title" className="display">Approvals and ownership.</h2>
+            </div>
             <div className="quality-cols">
               <p>The founders approve every script and video before it posts.</p>
               <p>You own every video.</p>
@@ -651,12 +654,14 @@ export default function Home() {
           <div className="ed-wrap">
             <div className="report-split">
               <div>
-                <SectionMark index="04" label="REPORTS" />
+                <div className="sec-head">
+                <SectionMark index="04" />
                 <h2 id="reporting-title" className="display">
                   Daily reports
                   <br />
                   in your Slack.
                 </h2>
+                </div>
                 <ul className="report-rows">
                   {[
                     ["Spend vs budget", "Daily"],
@@ -685,7 +690,6 @@ export default function Home() {
           <NotionToggle
             id="process"
             mark="05"
-            markLabel="HOW IT WORKS"
             title="How it works."
             summary="Scripts, training, organic posts, daily Slack."
           >
@@ -720,7 +724,6 @@ export default function Home() {
           <NotionToggle
             id="dashboard"
             mark="06"
-            markLabel="DASHBOARD"
             title="An internal dashboard."
             summary="Every creator, video, and view, tracked live."
           >
@@ -731,7 +734,6 @@ export default function Home() {
           <NotionToggle
             id="faq"
             mark="07"
-            markLabel="QUESTIONS"
             title="Frequently asked questions."
             summary="Investment, timing, reporting, ownership."
           >
@@ -751,8 +753,10 @@ export default function Home() {
 
         <section className="band" id="testimonials">
           <div className="ed-wrap">
-            <SectionMark index="08" label="TESTIMONIALS" />
-            <h2 className="display">In their words</h2>
+            <div className="sec-head">
+              <SectionMark index="08" />
+              <h2 className="display">In their words</h2>
+            </div>
             <div className="tqs">
               {quotes.map((item) => (
                 <div className="tq" key={item.by + item.quote.slice(0, 12)}>
@@ -779,8 +783,10 @@ export default function Home() {
         <section className="band border-t border-white/10" id="pricing">
           <div className="ed-wrap">
             <div className="sh">
-              <SectionMark index="09" label="PRICING" />
+              <div className="sec-head">
+              <SectionMark index="09" />
               <h2 className="display">What $50K+/month buys</h2>
+              </div>
               <p className="lede mt-4">First posts go live in 10–14 days.</p>
             </div>
             <div className="pc">
@@ -828,8 +834,10 @@ export default function Home() {
         <section className="band tight-top" id="fit">
           <div className="ed-wrap">
             <div className="sh">
-              <SectionMark index="10" label="FIT" />
+              <div className="sec-head">
+              <SectionMark index="10" />
               <h2 className="display">Good fit, and not a fit.</h2>
+              </div>
             </div>
             {/* DECISION 2026-11: bullets restored from the pre-C homepage.
                 See docs/DECISIONS.md (topic: c-hero-blog-fit-2026-11). */}
@@ -857,8 +865,10 @@ export default function Home() {
         <section className="band tight-top" id="team">
           <div className="ed-wrap">
             <div className="sh">
-              <SectionMark index="11" label="TEAM" />
+              <div className="sec-head">
+              <SectionMark index="11" />
               <h2 className="display">The team behind 1B+ views.</h2>
+              </div>
             </div>
             <div className="tms" role="region" aria-label="Team" tabIndex={0}>
               {team.map((member) => (
@@ -878,8 +888,10 @@ export default function Home() {
         <section className="band tight-top" id="journal">
           <div className="ed-wrap">
             <div className="sh">
-              <SectionMark index="12" label="JOURNAL" />
+              <div className="sec-head">
+              <SectionMark index="12" />
               <h2 className="display">UGC insights.</h2>
+              </div>
             </div>
             <div className="journal-scroller" role="region" aria-label="UGC insights" tabIndex={0}>
             <div className="feat">
@@ -925,8 +937,10 @@ export default function Home() {
         <section className="band" id="creators" aria-label="For brands and creators">
           <div className="ed-wrap">
             <div className="sh">
-              <SectionMark index="13" label="PATHS" />
+              <div className="sec-head">
+              <SectionMark index="13" />
               <p className="lab">Two paths</p>
+              </div>
             </div>
             <div className="paths">
               <article>
