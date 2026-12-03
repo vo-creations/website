@@ -5,6 +5,7 @@ import Image from "next/image";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import HeroCarousel from "@/components/HeroCarousel";
+import HeroHeadline from "@/components/HeroHeadline";
 import LogoImage from "@/components/LogoImage";
 import WorkCarousel from "@/components/WorkCarousel";
 import { useCountUp } from "@/components/useCountUp";
@@ -492,24 +493,9 @@ export default function Home() {
         <section className="hero-shell" aria-label="Introduction">
           <div className="hero-frame">
             <div className="hero-copy" ref={heroCopyRef}>
-              {/* DECISION 2026-11: one headline. The offer stays a step down.
-                  The clip fan sits beside this lockup from 1280px, and under
-                  it on a phone. See docs/DECISIONS.md
-                  (topic: hero-offer-mark-2026-11, topic: homepage-impact-2026-11). */}
-              <div className="hero-lockup">
-                <h1>
-                  <span className="hero-rise l1">
-                    <span>make them</span>
-                  </span>
-                  <span className="hero-rise l2 delay">
-                    <span>remember.</span>
-                  </span>
-                </h1>
-                <p className="hlead">
-                  <span className="hlead-offer">Organic UGC for AI and tech apps.</span>
-                  <span className="hlead-rest">That&apos;s why we have the biggest numbers: 1B+ organic&nbsp;views.</span>
-                </p>
-              </div>
+              {/* DECISION 2026-12: the same two lines, typed once after the intro.
+                  See docs/DECISIONS.md (topic: hero-typing-2026-12). */}
+              <HeroHeadline />
             </div>
             <div className="hero-visual" ref={heroStageRef}>
               <HeroCarousel clips={heroClips} />

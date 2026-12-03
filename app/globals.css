@@ -1089,6 +1089,75 @@ html.js-motion .hero-rise.delay-2 > span {
     transform: none;
   }
 }
+/* DECISION 2026-12: the ghost line reserves the finished headline.
+   The live line is the typed overlay. See docs/DECISIONS.md (topic: hero-typing-2026-12). */
+.editorial h1.hero-type {
+  position: relative;
+}
+.hero-type-live {
+  display: none;
+}
+html.js-motion .hero-type-ghost {
+  visibility: hidden;
+}
+html.js-motion .hero-type-live {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+.hero-caret-slot {
+  display: none;
+}
+html.js-motion .hero-caret-slot,
+.hero-caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.62em;
+  margin-left: 0.06em;
+  vertical-align: -0.04em;
+}
+.hero-caret {
+  background: #c4c8cf;
+}
+.hero-caret.is-hold {
+  animation: heroCaretHold 2.5s linear forwards;
+}
+@keyframes heroCaretHold {
+  0%, 11% { opacity: 1; }
+  11.01%, 22% { opacity: 0; }
+  22.01%, 33% { opacity: 1; }
+  33.01%, 44% { opacity: 0; }
+  44.01%, 55% { opacity: 1; }
+  55.01%, 66% { opacity: 0; }
+  66.01%, 78% { opacity: 1; }
+  100% { opacity: 0; }
+}
+html.js-motion .hero-lockup:not(.is-typed) .hlead-offer,
+html.js-motion .hero-lockup:not(.is-typed) .hlead-rest {
+  opacity: 0;
+}
+html.js-motion .hero-lockup.is-typed .hlead-offer,
+html.js-motion .hero-lockup.is-typed .hlead-rest {
+  opacity: 1;
+  transition: opacity 0.55s ease;
+}
+html.js-motion .hero-lockup.is-typed .hlead-rest {
+  transition-delay: 90ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-type-live,
+  .hero-caret {
+    display: none !important;
+  }
+  .hero-type-ghost {
+    visibility: visible !important;
+  }
+  .editorial .hlead-offer,
+  .editorial .hlead-rest {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}
 @media (min-width: 1280px) {
   .editorial .hero-frame {
     padding: 16px 56px 28px;
