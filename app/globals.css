@@ -1145,20 +1145,26 @@ html.js-motion .hero-caret-slot,
   99% { opacity: 0; visibility: visible; }
   100% { opacity: 0; visibility: hidden; }
 }
-html.js-motion .hero-shell:has(.hero-lockup:not(.is-typed)) .hlead-offer,
-html.js-motion .hero-shell:has(.hero-lockup:not(.is-typed)) .hlead-rest,
+html.js-motion .hero-shell:has(.hero-lockup:not(.is-typed)) .hlead,
 html.js-motion .hero-shell:has(.hero-lockup:not(.is-typed)) .hb,
 html.js-motion .hero-shell:has(.hero-lockup:not(.is-typed)) .hsub,
-html.js-motion .hero-shell:has(.hero-lockup:not(.is-typed)) .hcta {
+html.js-motion .hero-shell:has(.hero-lockup:not(.is-typed)) .hcta,
+html.js-motion .hero-shell:has(.hero-lockup:not(.is-typed)) .hero-proof,
+html.js-motion .hero-shell:has(.hero-lockup:not(.is-typed)) .hst {
   opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
-html.js-motion .hero-lockup.is-typed .hlead-offer,
-html.js-motion .hero-lockup.is-typed .hlead-rest,
+html.js-motion .hero-shell:has(.hero-lockup.is-typed) .hlead,
 html.js-motion .hero-shell:has(.hero-lockup.is-typed) .hb,
 html.js-motion .hero-shell:has(.hero-lockup.is-typed) .hsub,
-html.js-motion .hero-shell:has(.hero-lockup.is-typed) .hcta {
+html.js-motion .hero-shell:has(.hero-lockup.is-typed) .hcta,
+html.js-motion .hero-shell:has(.hero-lockup.is-typed) .hero-proof,
+html.js-motion .hero-shell:has(.hero-lockup.is-typed) .hst {
   opacity: 1;
-  transition: opacity 0.55s ease;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.55s ease, visibility 0s linear 0s;
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-type-live,
@@ -1168,12 +1174,15 @@ html.js-motion .hero-shell:has(.hero-lockup.is-typed) .hcta {
   .hero-type-ghost {
     visibility: visible !important;
   }
-  .editorial .hlead-offer,
-  .editorial .hlead-rest,
+  .editorial .hlead,
   .editorial .hb,
   .editorial .hsub,
-  .editorial .hcta {
+  .editorial .hcta,
+  .editorial .hero-proof,
+  .editorial .hst {
     opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
     transition: none !important;
   }
 }

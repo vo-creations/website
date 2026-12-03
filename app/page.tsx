@@ -34,27 +34,6 @@ const edgeFadeStyle: CSSProperties = {
   maskImage: EDGE_FADE,
 };
 
-function useInView<T extends HTMLElement>(threshold = 0.3) {
-  const ref = useRef<T>(null);
-  const [inView, setInView] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setInView(true);
-          observer.disconnect();
-        }
-      },
-      { threshold },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [threshold]);
-  return { ref, inView };
-}
-
 function StatCounter({
   target,
   trigger,
@@ -466,25 +445,15 @@ function StoryClip({ src, poster, name }: { src: string; poster: string; name: s
 }
 
 function HeroStats() {
-  const { ref: statsRef, inView: statsInView } = useInView<HTMLDivElement>();
-  const [typed, setTyped] = useState(true);
-  useEffect(() => {
-    const root = document.documentElement;
-    if (!root.classList.contains("js-motion")) return;
-    const lockup = document.querySelector(".hero-lockup");
-    if (!lockup) return;
-    const sync = () => setTyped(lockup.classList.contains("is-typed"));
-    sync();
-    const observer = new MutationObserver(sync);
-    observer.observe(lockup, { attributes: true, attributeFilter: ["class"] });
-    return () => observer.disconnect();
-  }, []);
+  // DECISION 2026-12: the hero band keeps the server finals. A second count
+  // during the reveal was busier than the fade. See docs/DECISIONS.md
+  // (topic: hero-typing-2026-12).
   return (
-    <div className="hst" ref={statsRef}>
+    <div className="hst">
       {heroStats.map((stat) => (
         <div key={stat.label} className="st">
           <div className="sn" style={{ minWidth: stat.width }}>
-            <StatCounter target={stat.target} trigger={statsInView && typed} format={stat.format} />
+            <StatCounter target={stat.target} trigger={false} format={stat.format} />
           </div>
           <div className="sl">{stat.label}</div>
         </div>
