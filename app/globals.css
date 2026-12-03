@@ -1174,6 +1174,11 @@ html.js-motion .editorial:has(.hero-lockup:not(.is-typed)) #results {
   visibility: hidden;
   pointer-events: none;
 }
+html.js-motion .editorial:has(.hero-lockup:not(.is-typed)) #results:target {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
 html.js-motion .editorial:has(.hero-lockup.is-typed) .hero-shell {
   border-bottom-color: var(--hair);
   transition: border-bottom-color 0.55s ease;
@@ -1183,6 +1188,16 @@ html.js-motion .editorial:has(.hero-lockup.is-typed) #results {
   visibility: visible;
   pointer-events: auto;
   transition: opacity 0.55s ease;
+}
+html.js-motion.hero-type-instant .hero-shell:has(.hero-lockup.is-typed) .hlead,
+html.js-motion.hero-type-instant .hero-shell:has(.hero-lockup.is-typed) .hb,
+html.js-motion.hero-type-instant .hero-shell:has(.hero-lockup.is-typed) .hsub,
+html.js-motion.hero-type-instant .hero-shell:has(.hero-lockup.is-typed) .hcta,
+html.js-motion.hero-type-instant .hero-shell:has(.hero-lockup.is-typed) .hero-proof,
+html.js-motion.hero-type-instant .hero-shell:has(.hero-lockup.is-typed) .hst,
+html.js-motion.hero-type-instant .editorial:has(.hero-lockup.is-typed) .hero-shell,
+html.js-motion.hero-type-instant .editorial:has(.hero-lockup.is-typed) #results {
+  transition: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-type-live,
