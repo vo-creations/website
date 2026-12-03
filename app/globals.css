@@ -1105,6 +1105,18 @@ html.js-motion .hero-type-live {
   position: absolute;
   inset: 0;
 }
+/* The ghost's .l1 margin collapses out of the h1. The same margin inside
+   the absolute live line pushed "remember." into the offer. */
+html.js-motion .hero-type-live .l1 {
+  margin-top: 0;
+}
+.hero-type-ghost .l2,
+html.js-motion .hero-type-live .l2 {
+  padding-bottom: 0.14em;
+}
+.hero-type-ghost .l2 {
+  margin-bottom: -0.14em;
+}
 .hero-caret-slot {
   display: none;
 }
@@ -1130,19 +1142,23 @@ html.js-motion .hero-caret-slot,
   44.01%, 55% { opacity: 1; }
   55.01%, 66% { opacity: 0; }
   66.01%, 78% { opacity: 1; }
-  100% { opacity: 0; }
+  99% { opacity: 0; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; }
 }
-html.js-motion .hero-lockup:not(.is-typed) .hlead-offer,
-html.js-motion .hero-lockup:not(.is-typed) .hlead-rest {
+html.js-motion .hero-shell:has(.hero-lockup:not(.is-typed)) .hlead-offer,
+html.js-motion .hero-shell:has(.hero-lockup:not(.is-typed)) .hlead-rest,
+html.js-motion .hero-shell:has(.hero-lockup:not(.is-typed)) .hb,
+html.js-motion .hero-shell:has(.hero-lockup:not(.is-typed)) .hsub,
+html.js-motion .hero-shell:has(.hero-lockup:not(.is-typed)) .hcta {
   opacity: 0;
 }
 html.js-motion .hero-lockup.is-typed .hlead-offer,
-html.js-motion .hero-lockup.is-typed .hlead-rest {
+html.js-motion .hero-lockup.is-typed .hlead-rest,
+html.js-motion .hero-shell:has(.hero-lockup.is-typed) .hb,
+html.js-motion .hero-shell:has(.hero-lockup.is-typed) .hsub,
+html.js-motion .hero-shell:has(.hero-lockup.is-typed) .hcta {
   opacity: 1;
   transition: opacity 0.55s ease;
-}
-html.js-motion .hero-lockup.is-typed .hlead-rest {
-  transition-delay: 90ms;
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-type-live,
@@ -1153,7 +1169,10 @@ html.js-motion .hero-lockup.is-typed .hlead-rest {
     visibility: visible !important;
   }
   .editorial .hlead-offer,
-  .editorial .hlead-rest {
+  .editorial .hlead-rest,
+  .editorial .hb,
+  .editorial .hsub,
+  .editorial .hcta {
     opacity: 1 !important;
     transition: none !important;
   }

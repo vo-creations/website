@@ -467,12 +467,24 @@ function StoryClip({ src, poster, name }: { src: string; poster: string; name: s
 
 function HeroStats() {
   const { ref: statsRef, inView: statsInView } = useInView<HTMLDivElement>();
+  const [typed, setTyped] = useState(true);
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!root.classList.contains("js-motion")) return;
+    const lockup = document.querySelector(".hero-lockup");
+    if (!lockup) return;
+    const sync = () => setTyped(lockup.classList.contains("is-typed"));
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(lockup, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, []);
   return (
     <div className="hst" ref={statsRef}>
       {heroStats.map((stat) => (
         <div key={stat.label} className="st">
           <div className="sn" style={{ minWidth: stat.width }}>
-            <StatCounter target={stat.target} trigger={statsInView} format={stat.format} />
+            <StatCounter target={stat.target} trigger={statsInView && typed} format={stat.format} />
           </div>
           <div className="sl">{stat.label}</div>
         </div>
