@@ -1166,6 +1166,24 @@ html.js-motion .hero-shell:has(.hero-lockup.is-typed) .hst {
   pointer-events: auto;
   transition: opacity 0.55s ease, visibility 0s linear 0s;
 }
+html.js-motion .editorial:has(.hero-lockup:not(.is-typed)) .hero-shell {
+  border-bottom-color: transparent;
+}
+html.js-motion .editorial:has(.hero-lockup:not(.is-typed)) #results {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+html.js-motion .editorial:has(.hero-lockup.is-typed) .hero-shell {
+  border-bottom-color: var(--hair);
+  transition: border-bottom-color 0.55s ease;
+}
+html.js-motion .editorial:has(.hero-lockup.is-typed) #results {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.55s ease;
+}
 @media (prefers-reduced-motion: reduce) {
   .hero-type-live,
   .hero-caret {
@@ -1179,10 +1197,15 @@ html.js-motion .hero-shell:has(.hero-lockup.is-typed) .hst {
   .editorial .hsub,
   .editorial .hcta,
   .editorial .hero-proof,
-  .editorial .hst {
+  .editorial .hst,
+  .editorial #results {
     opacity: 1 !important;
     visibility: visible !important;
     pointer-events: auto !important;
+    transition: none !important;
+  }
+  .editorial .hero-shell {
+    border-bottom-color: var(--hair) !important;
     transition: none !important;
   }
 }
