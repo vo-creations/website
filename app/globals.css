@@ -1199,6 +1199,28 @@ html.js-motion.hero-type-instant .editorial:has(.hero-lockup.is-typed) .hero-she
 html.js-motion.hero-type-instant .editorial:has(.hero-lockup.is-typed) #results {
   transition: none;
 }
+/* A hash sets this class before paint, so the native scroll sees the final layout. */
+html.hero-type-instant .hero-type-ghost {
+  visibility: visible !important;
+}
+html.hero-type-instant .hero-type-live,
+html.hero-type-instant .hero-caret {
+  display: none !important;
+}
+html.hero-type-instant .hlead,
+html.hero-type-instant .hb,
+html.hero-type-instant .hsub,
+html.hero-type-instant .hcta,
+html.hero-type-instant .hero-proof,
+html.hero-type-instant .hst,
+html.hero-type-instant #results {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+html.hero-type-instant .hero-shell {
+  border-bottom-color: var(--hair) !important;
+}
 @media (prefers-reduced-motion: reduce) {
   .hero-type-live,
   .hero-caret {

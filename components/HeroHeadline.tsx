@@ -112,7 +112,7 @@ export default function HeroHeadline() {
     window.addEventListener("hashchange", onHash);
 
     let observer: MutationObserver | null = null;
-    if (window.location.hash) {
+    if (root.classList.contains("hero-type-instant") || window.location.hash) {
       finish();
     } else if (root.getAttribute("data-intro") === "play") {
       observer = new MutationObserver(() => {
