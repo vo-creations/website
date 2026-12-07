@@ -191,6 +191,13 @@ export default function RootLayout({
             __html: `(function(){try{if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;document.documentElement.classList.add("js-motion");}catch(e){}})();`,
           }}
         />
+        {/* DECISION 2026-12: a hash must see the finished headline before the
+            browser's native scroll. See docs/DECISIONS.md (topic: hero-typing-2026-12). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var hash=location.hash;if(!hash||hash.length<2)return;var path=location.pathname||"/";if(path.length>1&&path.charAt(path.length-1)==="/")path=path.slice(0,-1);if(path!=="/")return;var root=document.documentElement;root.classList.add("hero-type-instant");root.setAttribute("data-intro","done");window.__voIntro="done";sessionStorage.setItem("vo-intro","1");}catch(e){}})();`,
+          }}
+        />
         {/* DECISION 2026-11: homepage intro is gated before paint.
             The overlay fade ends at 1900ms. The 2400ms timeout is the
             backstop after that fade, and a seek past 1900ms does not replay it.
@@ -202,7 +209,7 @@ export default function RootLayout({
         />
         <style
           dangerouslySetInnerHTML={{
-            __html: `.intro-overlay{display:none}html[data-intro="play"] .intro-overlay{display:flex;position:fixed;inset:0;z-index:70;align-items:center;justify-content:center;background:#0B0D12;pointer-events:none}html[data-intro="done"] .intro-overlay{display:none!important;animation:none!important}@media (prefers-reduced-motion: reduce){.intro-overlay{display:none!important;animation:none!important}}`,
+            __html: `.intro-overlay{display:none}html[data-intro="play"] .intro-overlay{display:flex;position:fixed;inset:0;z-index:70;align-items:center;justify-content:center;background:#0B0D12;pointer-events:none}html[data-intro="done"] .intro-overlay{display:none!important;animation:none!important}@media (prefers-reduced-motion: reduce){.intro-overlay{display:none!important;animation:none!important}}html.hero-type-instant .hero-type-ghost{visibility:visible!important}html.hero-type-instant .hero-type-live,html.hero-type-instant .hero-caret{display:none!important}html.hero-type-instant .hlead,html.hero-type-instant .hb,html.hero-type-instant .hsub,html.hero-type-instant .hcta,html.hero-type-instant .hero-proof,html.hero-type-instant .hst,html.hero-type-instant #results{opacity:1!important;visibility:visible!important;pointer-events:auto!important}html.hero-type-instant .hero-shell{border-bottom-color:rgba(255,255,255,.12)!important}`,
           }}
         />
         <script
