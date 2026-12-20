@@ -843,6 +843,7 @@ html.js-motion .budget-wipe.is-in {
 }
 .editorial .hlead-offer {
   display: block;
+  position: relative;
   max-width: 16em;
   font-family: var(--font-inter-tight), "Inter Tight", sans-serif;
   font-weight: 500;
@@ -850,6 +851,60 @@ html.js-motion .budget-wipe.is-in {
   line-height: 1.05;
   letter-spacing: -0.03em;
   color: #e6e8ec;
+}
+/* DECISION 2026-12: the static line is the SSR / reduced-motion copy.
+   The sizer holds the longest vertical so the cycle cannot shift the page.
+   See docs/DECISIONS.md (topic: hero-offer-cycle-2026-12). */
+.hlead-offer-static {
+  display: block;
+}
+.hlead-offer-sizer,
+.hlead-offer-live {
+  display: none;
+}
+.hlead-caret-slot,
+.hlead-caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.62em;
+  margin-left: 0.06em;
+  vertical-align: -0.04em;
+}
+.hlead-caret {
+  background: #c4c8cf;
+}
+.hlead-caret.is-idle {
+  visibility: hidden;
+}
+.hlead-caret.is-hold {
+  animation: hleadCaretBlink 1.06s steps(1) infinite;
+}
+@keyframes hleadCaretBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+html.js-motion .hlead-offer-static {
+  display: none;
+}
+html.js-motion .hlead-offer-sizer {
+  display: grid;
+  visibility: hidden;
+}
+html.js-motion .hlead-offer-sizer > span {
+  grid-area: 1 / 1;
+}
+html.js-motion .hlead-offer-live {
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
 }
 .editorial .hlead-rest {
   display: block;
@@ -1132,17 +1187,13 @@ html.js-motion .hero-caret-slot,
   background: #c4c8cf;
 }
 .hero-caret.is-hold {
-  animation: heroCaretHold 2.5s linear forwards;
+  /* DECISION 2026-12: the headline caret fades out before the offer caret
+     mounts, so only one caret is on screen. See docs/DECISIONS.md
+     (topic: hero-offer-cycle-2026-12). */
+  animation: heroCaretHold 0.32s linear forwards;
 }
 @keyframes heroCaretHold {
-  0%, 11% { opacity: 1; }
-  11.01%, 22% { opacity: 0; }
-  22.01%, 33% { opacity: 1; }
-  33.01%, 44% { opacity: 0; }
-  44.01%, 55% { opacity: 1; }
-  55.01%, 66% { opacity: 0; }
-  66.01%, 78% { opacity: 1; }
-  99% { opacity: 0; visibility: visible; }
+  0% { opacity: 1; visibility: visible; }
   100% { opacity: 0; visibility: hidden; }
 }
 html.js-motion .hero-shell:has(.hero-lockup:not(.is-typed)) .hlead,
@@ -1223,8 +1274,14 @@ html.hero-type-instant .hero-shell {
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-type-live,
-  .hero-caret {
+  .hero-caret,
+  .hlead-offer-live,
+  .hlead-offer-sizer,
+  .hlead-caret {
     display: none !important;
+  }
+  .hlead-offer-static {
+    display: inline !important;
   }
   .hero-type-ghost {
     visibility: visible !important;
@@ -1420,6 +1477,14 @@ html.hero-type-instant .hero-shell {
   .editorial .hero-visual { order: 4; margin-top: 18px; }
   .editorial .hero-proof { order: 5; }
   .editorial .hst { order: 6; }
+}
+/* DECISION 2026-12: below 560px the longest offer no longer fits on one
+   line. The prefix stays on the first line so typing cannot hop between
+   one and two lines. See docs/DECISIONS.md (topic: hero-offer-cycle-2026-12). */
+@media (max-width: 560px) {
+  .editorial .hlead-offer-prefix {
+    display: block;
+  }
 }
 @media (max-width: 767px) {
   .editorial .hmeta-aside {
