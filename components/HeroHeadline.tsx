@@ -20,6 +20,9 @@ const OFFER_DELETE_MS = 35;
 const OFFER_PAUSE_MS = 180;
 const OFFER_TYPE_MS = 65;
 const OFFER_FADE_MS = 550;
+// Headline caret fade is 320ms. The offer caret waits for the fade plus a
+// short beat so the two carets never share the screen.
+const OFFER_CARET_MS = 640;
 
 // 66–70ms per character. Nineteen steps land near 1.3s.
 function delayFor(index: number) {
@@ -204,7 +207,7 @@ export default function HeroHeadline() {
 
     const instant = root.classList.contains("hero-type-instant");
     if (instant) beginCycle();
-    else wait(OFFER_FADE_MS, beginCycle);
+    else wait(OFFER_CARET_MS, beginCycle);
 
     return () => {
       cancelled = true;

@@ -1187,17 +1187,13 @@ html.js-motion .hero-caret-slot,
   background: #c4c8cf;
 }
 .hero-caret.is-hold {
-  animation: heroCaretHold 2.5s linear forwards;
+  /* DECISION 2026-12: the headline caret fades out before the offer caret
+     mounts, so only one caret is on screen. See docs/DECISIONS.md
+     (topic: hero-offer-cycle-2026-12). */
+  animation: heroCaretHold 0.32s linear forwards;
 }
 @keyframes heroCaretHold {
-  0%, 11% { opacity: 1; }
-  11.01%, 22% { opacity: 0; }
-  22.01%, 33% { opacity: 1; }
-  33.01%, 44% { opacity: 0; }
-  44.01%, 55% { opacity: 1; }
-  55.01%, 66% { opacity: 0; }
-  66.01%, 78% { opacity: 1; }
-  99% { opacity: 0; visibility: visible; }
+  0% { opacity: 1; visibility: visible; }
   100% { opacity: 0; visibility: hidden; }
 }
 html.js-motion .hero-shell:has(.hero-lockup:not(.is-typed)) .hlead,
